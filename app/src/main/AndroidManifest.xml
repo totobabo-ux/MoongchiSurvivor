@@ -20,6 +20,7 @@
             android:name=".GameActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:configChanges="orientation|screenSize" />
+            android:configChanges="orientation|screenSize"
+            android:theme="@style/Theme.MoongchiSurvivor.Game" />
     </application>
 </manifest>

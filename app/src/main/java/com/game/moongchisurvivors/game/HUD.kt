@@ -52,55 +52,55 @@ class HUD(private val engine: GameEngine) {
             canvas.drawRect(0f, 0f, w, h, paint)
         }
 
-        // HP bar
-        drawBar(canvas, paint, 16f * s, 20f * s, w - 100f * s, 14f * s,
+        // HP bar — taller to match font scale
+        drawBar(canvas, paint, 16f * s, 20f * s, w - 110f * s, 22f * s,
             hp / maxHp, Color.rgb(180, 20, 20), Color.rgb(255, 60, 60), "HP")
 
         // XP bar
-        drawBar(canvas, paint, 16f * s, 40f * s, w - 100f * s, 10f * s,
+        drawBar(canvas, paint, 16f * s, 48f * s, w - 110f * s, 12f * s,
             xp.toFloat() / xpToNext, Color.rgb(30, 60, 30), Color.rgb(80, 220, 80), "")
 
         // Level
         paint.color = Color.WHITE
-        paint.textSize = 20f * s
-        canvas.drawText("Lv.$level", w - 88f * s, 32f * s, paint)
+        paint.textSize = 26f * s
+        canvas.drawText("Lv.$level", w - 100f * s, 38f * s, paint)
 
         // Timer
         val mins = (elapsed / 60).toInt()
         val secs = (elapsed % 60).toInt()
-        paint.textSize = 20f * s
+        paint.textSize = 26f * s
         paint.color = Color.WHITE
-        canvas.drawText("%d:%02d".format(mins, secs), w / 2 - 20f * s, 20f * s, paint)
+        canvas.drawText("%d:%02d".format(mins, secs), w / 2 - 26f * s, 38f * s, paint)
 
         // Stats
-        paint.textSize = 16f * s
+        paint.textSize = 26f * s
         paint.color = Color.argb(200, 200, 200, 200)
-        canvas.drawText("킬: $kills  점수: $score", 16f * s, 58f * s, paint)
+        canvas.drawText("킬: $kills  점수: $score", 16f * s, 76f * s, paint)
 
         // Stage progress
-        paint.textSize = 15f * s
+        paint.textSize = 26f * s
         if (!engine.stageBossSpawned) {
             paint.color = Color.argb(200, 150, 200, 255)
-            canvas.drawText("Stage ${engine.stage}  ${engine.stageKillCount}/${engine.stageKillQuota} 처치", 16f * s, 72f * s, paint)
-            val barW = w * 0.45f
+            canvas.drawText("Stage ${engine.stage}  ${engine.stageKillCount}/${engine.stageKillQuota} 처치", 16f * s, 104f * s, paint)
+            val barW = w * 0.55f
             val ratio = (engine.stageKillCount.toFloat() / engine.stageKillQuota).coerceIn(0f, 1f)
             paint.color = Color.argb(80, 50, 100, 200)
-            canvas.drawRect(16f * s, 76f * s, 16f * s + barW, 83f * s, paint)
+            canvas.drawRect(16f * s, 108f * s, 16f * s + barW, 116f * s, paint)
             paint.color = Color.argb(200, 100, 160, 255)
-            canvas.drawRect(16f * s, 76f * s, 16f * s + barW * ratio, 83f * s, paint)
+            canvas.drawRect(16f * s, 108f * s, 16f * s + barW * ratio, 116f * s, paint)
         } else {
             paint.color = Color.argb(220, 255, 100, 100)
-            canvas.drawText("Stage ${engine.stage}  BOSS 처치!", 16f * s, 72f * s, paint)
+            canvas.drawText("Stage ${engine.stage}  BOSS 처치!", 16f * s, 104f * s, paint)
         }
 
         // Pause button
-        val pbSize = 36f * s
+        val pbSize = 46f * s
         pauseBtnRect.set(w - pbSize - 8f * s, 8f * s, w - 8f * s, pbSize + 8f * s)
         paint.color = Color.argb(160, 60, 60, 80)
-        canvas.drawRoundRect(pauseBtnRect, 6f * s, 6f * s, paint)
+        canvas.drawRoundRect(pauseBtnRect, 8f * s, 8f * s, paint)
         paint.color = Color.WHITE
-        paint.textSize = 22f * s
-        canvas.drawText("II", w - pbSize / 2 - 8f * s - 6f * s, 32f * s, paint)
+        paint.textSize = 26f * s
+        canvas.drawText("II", w - pbSize / 2 - 8f * s - 8f * s, 40f * s, paint)
 
         // Boss warning
         if (bossWarningActive) {
@@ -178,8 +178,8 @@ class HUD(private val engine: GameEngine) {
         paint.color = Color.argb(160, 0, 0, 0)
         canvas.drawRect(0f, 0f, w, h, paint)
 
-        val panW = 320f * s
-        val panH = 355f * s
+        val panW = 460f * s
+        val panH = 520f * s
         val panX = (w - panW) / 2f
         val panY = (h - panH) / 2f
 
@@ -193,36 +193,36 @@ class HUD(private val engine: GameEngine) {
 
         // Title
         paint.color = Color.rgb(120, 255, 150)
-        paint.textSize = 26f * s
-        canvas.drawText("Stage ${engine.stage} Clear!", panX + 20f * s, panY + 36f * s, paint)
+        paint.textSize = 39f * s
+        canvas.drawText("Stage ${engine.stage} Clear!", panX + 20f * s, panY + 50f * s, paint)
 
         // Stats
         val mins = (elapsed / 60).toInt()
         val secs = (elapsed % 60).toInt()
         paint.color = Color.WHITE
-        paint.textSize = 16f * s
-        canvas.drawText("킬: $kills  점수: $score  %d:%02d".format(mins, secs), panX + 20f * s, panY + 58f * s, paint)
+        paint.textSize = 24f * s
+        canvas.drawText("킬: $kills  점수: $score  %d:%02d".format(mins, secs), panX + 20f * s, panY + 84f * s, paint)
 
         // HP recovery
         paint.color = Color.rgb(100, 255, 120)
-        paint.textSize = 16f * s
-        canvas.drawText("HP 30% 회복!", panX + 20f * s, panY + 78f * s, paint)
+        paint.textSize = 24f * s
+        canvas.drawText("HP 30% 회복!", panX + 20f * s, panY + 114f * s, paint)
 
         // Divider
         paint.color = Color.argb(100, 80, 200, 100)
-        canvas.drawRect(panX + 10f * s, panY + 90f * s, panX + panW - 10f * s, panY + 91f * s, paint)
+        canvas.drawRect(panX + 10f * s, panY + 128f * s, panX + panW - 10f * s, panY + 130f * s, paint)
 
         // Skill section title
         paint.color = Color.rgb(180, 255, 200)
-        paint.textSize = 18f * s
-        canvas.drawText("패시브 스킬 선택", panX + 20f * s, panY + 110f * s, paint)
+        paint.textSize = 27f * s
+        canvas.drawText("패시브 스킬 선택", panX + 20f * s, panY + 158f * s, paint)
 
         // Skill buttons
         for (i in stageClearSkillChoices.indices) {
             val btnX = panX + 14f * s
-            val btnY = panY + 120f * s + i * 74f * s
+            val btnY = panY + 170f * s + i * 108f * s
             val btnW = panW - 28f * s
-            val btnH = 64f * s
+            val btnH = 96f * s
             stageClearSkillRects[i].set(btnX, btnY, btnX + btnW, btnY + btnH)
 
             paint.color = Color.rgb(10, 40, 20)
@@ -237,11 +237,11 @@ class HUD(private val engine: GameEngine) {
             val skillDesc = GameEngine.PASSIVE_SKILLS.find { it.key == skillKey }?.desc ?: ""
 
             paint.color = Color.WHITE
-            paint.textSize = 18f * s
-            canvas.drawText(skillKey, btnX + 12f * s, btnY + 24f * s, paint)
+            paint.textSize = 27f * s
+            canvas.drawText(skillKey, btnX + 12f * s, btnY + 36f * s, paint)
             paint.color = Color.argb(200, 160, 220, 170)
-            paint.textSize = 15f * s
-            canvas.drawText(skillDesc, btnX + 12f * s, btnY + 46f * s, paint)
+            paint.textSize = 22f * s
+            canvas.drawText(skillDesc, btnX + 12f * s, btnY + 68f * s, paint)
         }
     }
 
