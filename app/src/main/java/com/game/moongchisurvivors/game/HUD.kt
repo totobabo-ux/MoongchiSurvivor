@@ -270,8 +270,8 @@ class HUD(private val engine: GameEngine) {
         val w = engine.screenW.toFloat()
         val h = engine.screenH.toFloat()
         val s = engine.scale
-        val panW = 300f * s
-        val panH = 340f * s
+        val panW = 450f * s
+        val panH = 510f * s
         val panX = (w - panW) / 2
         val panY = (h - panH) / 2
 
@@ -279,31 +279,31 @@ class HUD(private val engine: GameEngine) {
         canvas.drawRoundRect(panX, panY, panX + panW, panY + panH, 16f * s, 16f * s, paint)
 
         paint.color = Color.rgb(255, 80, 80)
-        paint.textSize = 30f * s
-        canvas.drawText("게임 오버", panX + panW / 2 - 42f * s, panY + 40f * s, paint)
+        paint.textSize = 45f * s
+        canvas.drawText("게임 오버", panX + panW / 2 - 63f * s, panY + 58f * s, paint)
 
         val mins = (elapsed / 60).toInt()
         val secs = (elapsed % 60).toInt()
         paint.color = Color.WHITE
-        paint.textSize = 17f * s
+        paint.textSize = 25f * s
         canvas.drawText("생존: %d:%02d  킬: %d  점수: %d".format(mins, secs, kills, score),
-            panX + 20f * s, panY + 70f * s, paint)
+            panX + 20f * s, panY + 104f * s, paint)
 
         if (isBest) {
             paint.color = Color.rgb(255, 215, 0)
-            paint.textSize = 20f * s
-            canvas.drawText("🏆 신기록!", panX + panW / 2 - 30f * s, panY + 98f * s, paint)
+            paint.textSize = 30f * s
+            canvas.drawText("🏆 신기록!", panX + panW / 2 - 45f * s, panY + 146f * s, paint)
         }
 
         val bm = engine.scores
         paint.color = Color.argb(180, 180, 180, 180)
-        paint.textSize = 16f * s
-        canvas.drawText("— 최고 기록 —", panX + 20f * s, panY + 126f * s, paint)
+        paint.textSize = 24f * s
+        canvas.drawText("— 최고 기록 —", panX + 20f * s, panY + 190f * s, paint)
         canvas.drawText("점수: ${bm.bestScore}  킬: ${bm.bestKills}  생존: ${bm.bestTimeStr()}",
-            panX + 20f * s, panY + 144f * s, paint)
+            panX + 20f * s, panY + 220f * s, paint)
 
-        drawPanelBtn(canvas, paint, panX + 30f * s, panY + 174f * s, panW - 60f * s, 44f * s, "다시 시작", gameOverRestartRect, s)
-        drawPanelBtn(canvas, paint, panX + 30f * s, panY + 232f * s, panW - 60f * s, 44f * s, "홈으로", gameOverHomeRect, s)
+        drawPanelBtn(canvas, paint, panX + 30f * s, panY + 264f * s, panW - 60f * s, 66f * s, "다시 시작", gameOverRestartRect, s)
+        drawPanelBtn(canvas, paint, panX + 30f * s, panY + 348f * s, panW - 60f * s, 66f * s, "홈으로", gameOverHomeRect, s)
     }
 
     private fun drawPanelBtn(canvas: Canvas, paint: Paint, x: Float, y: Float, w: Float, h: Float, text: String, rect: RectF, s: Float) {
